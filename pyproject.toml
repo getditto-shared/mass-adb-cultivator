@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cultivating-mass"
+version = "0.0.1a1"
+description = "Batch provisioning tool for ATAK + Ditto on Android devices"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "DittoLive, Inc.", email = "team-publicsector-sales@ditto.com" }
+]
+keywords = ["atak", "ditto", "android", "adb", "provisioning", "tak"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+rich = ["rich>=13.0.0"]
+yaml = ["pyyaml>=6.0"]
+all = ["rich>=13.0.0", "pyyaml>=6.0"]
+
+[project.scripts]
+cultivating-mass = "cultivating_mass.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/getditto/mass-adb-cultivator"
+Issues = "https://github.com/getditto/mass-adb-cultivator/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cultivating_mass"]

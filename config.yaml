@@ -1,0 +1,67 @@
+# App permissions configuration
+# Permissions are granted automatically after the app is installed
+
+# Package prefixes to uninstall when --uninstall is used
+# Matches any installed package starting with these prefixes
+uninstall_packages:
+  - com.atakmap
+  - com.dittofederal
+  - io.ditto
+
+# Directory to backup APKs before uninstalling (used with --dump-pouch)
+# Relative paths are resolved from script directory
+dump_pouch: dump-pouch
+
+# Maximum number of devices to provision simultaneously
+max_parallel_devices: 16
+
+# App to launch when provisioning completes (confirms success visually)
+# Set to false to disable
+launch_on_complete: com.atakmap.app.civ
+
+com.atakmap.app.civ:
+  permissions:
+    - android.permission.CAMERA
+    - android.permission.ACCESS_MEDIA_LOCATION
+    - android.permission.VIBRATE
+    - android.permission.INTERNET
+    - android.permission.CHANGE_NETWORK_STATE
+    - android.permission.ACCESS_NETWORK_STATE
+    - android.permission.BLUETOOTH
+    - android.permission.BLUETOOTH_ADMIN
+    - android.permission.BLUETOOTH_SCAN
+    - android.permission.BLUETOOTH_ADVERTISE
+    - android.permission.BLUETOOTH_CONNECT
+    - android.permission.WRITE_EXTERNAL_STORAGE
+    - android.permission.READ_EXTERNAL_STORAGE
+    - android.permission.READ_MEDIA_AUDIO
+    - android.permission.READ_MEDIA_IMAGES
+    - android.permission.READ_MEDIA_VIDEO
+    - android.permission.NEARBY_WIFI_DEVICES
+    - android.permission.ACCESS_FINE_LOCATION
+    - android.permission.ACCESS_LOCATION_EXTRA_COMMANDS
+    - android.permission.ACCESS_BACKGROUND_LOCATION
+    - android.permission.ACCESS_WIFI_STATE
+    - android.permission.CHANGE_WIFI_MULTICAST_STATE
+    - android.permission.READ_PHONE_STATE
+    - android.permission.WAKE_LOCK
+    - android.permission.DISABLE_KEYGUARD
+    - android.permission.GET_TASKS
+    - android.permission.SEND_SMS
+    - android.permission.NFC
+    - android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+    - android.permission.REQUEST_INSTALL_PACKAGES
+    - android.permission.FOREGROUND_SERVICE
+    - android.permission.CHANGE_WIFI_STATE
+    - android.permission.RECORD_AUDIO
+    - android.permission.MODIFY_AUDIO_SETTINGS
+    - android.permission.MANAGE_EXTERNAL_STORAGE
+    - android.permission.READ_PHONE_NUMBERS
+    - android.permission.POST_NOTIFICATIONS
+
+  # AppOps settings (set via `adb shell appops set`)
+  appops:
+    MANAGE_EXTERNAL_STORAGE: allow
+
+  # Add to battery optimization whitelist
+  battery_whitelist: true

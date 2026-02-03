@@ -1,0 +1,27 @@
+# APKs
+*.apk
+apk-to-install/
+dump-pouch/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+*.egg
+
+# Logs
+*.log
+provisioning_log.txt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
